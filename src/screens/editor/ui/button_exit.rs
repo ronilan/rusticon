@@ -8,7 +8,7 @@ static Y: isize = 19;
 
 pub fn build() -> Button<State> {
     let button_exit: Button<State> = Button::default();
-    button_exit.conf_text();
+    button_exit.conf_unframed();
     button_exit
         .x(X)
         .y(Y)

@@ -7,7 +7,7 @@ static X: isize = 16;
 static Y: isize = 2;
 
 pub fn build() -> Element<State> {
-    let color_picker_gray: Element<State> = Element::new();
+    let color_picker_gray: Element<State> = Element::default();
     color_picker_gray
         .x(X)
         .y(Y)

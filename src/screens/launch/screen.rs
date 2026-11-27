@@ -7,7 +7,7 @@ use incredible_elements::{FillKind, Rectangle};
 use incredible_helpers_layout::{Arrangers, Flowers};
 
 pub fn build() -> Rectangle<State> {
-    let wrapper: Rectangle<State> = Rectangle::new();
+    let wrapper: Rectangle<State> = Rectangle::default();
     wrapper.width(APP_WIDTH).height(APP_HEIGHT).fill(Some(FillKind::Custom(' ')));
     wrapper.on_state(|el, state, _event| {
         el.showed(!state.flow.viewport_too_small && state.flow.phase == AppPhase::Launch);

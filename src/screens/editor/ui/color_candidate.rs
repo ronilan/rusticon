@@ -7,7 +7,7 @@ static X: isize = 61;
 static Y: isize = 11;
 
 pub fn build() -> Rectangle<State> {
-    let color_candidate: Rectangle<State> = Rectangle::new();
+    let color_candidate: Rectangle<State> = Rectangle::default();
     color_candidate
         .x(X)
         .y(Y)

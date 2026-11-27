@@ -6,7 +6,7 @@ use incredible::*;
 use incredible_elements::{FillKind, Rectangle};
 
 pub fn build() -> Rectangle<State> {
-    let wrapper: Rectangle<State> = Rectangle::new();
+    let wrapper: Rectangle<State> = Rectangle::default();
     wrapper
         .x(0)
         .y(1)
@@ -15,13 +15,13 @@ pub fn build() -> Rectangle<State> {
         .fill(Some(FillKind::Custom(' ')));
 
     wrapper
-        .on_state(|el, state, _event| {
-            el.showed(!state.flow.viewport_too_small && state.flow.phase == AppPhase::Main);
-        })
         .on_mouse(|el, state, event| {
             if event.mouse == Mouse::Move && el.status().hovered.get() {
                 state.editor.picker_mode = false;
             }
+        })
+        .on_state(|el, state, _event| {
+            el.showed(!state.flow.viewport_too_small && state.flow.phase == AppPhase::Main);
         });
 
     wrapper.add(super::ui::canvas_8::build());

@@ -1,5 +1,5 @@
 use incredible::*;
-use incredible_elements::{App, AppOptions};
+use incredible_elements::App;
 use incredible_helpers_layout::Arrangers;
 
 pub use crate::core::{
@@ -24,10 +24,7 @@ pub fn build() -> App<State> {
         Globals::set_tick_rate(10.0);
     }
 
-    let app = App::new(AppOptions {
-        height: None,
-        ..Default::default()
-    });
+    let app = App::default();
 
     app.auto_surface(false);
 

@@ -8,7 +8,7 @@ use incredible_helpers_layout::Arrangers;
 use incredible_helpers_styling::*;
 
 pub fn build() -> Rectangle<State> {
-    let message: Rectangle<State> = Rectangle::new();
+    let message: Rectangle<State> = Rectangle::default();
     message
         .width(APP_WIDTH)
         .height(APP_HEIGHT.saturating_sub(1))

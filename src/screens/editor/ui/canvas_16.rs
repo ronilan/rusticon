@@ -8,7 +8,7 @@ static X: isize = 23;
 static Y: isize = 3;
 
 pub fn build() -> Element<State> {
-    let canvas_16: Element<State> = Element::new();
+    let canvas_16: Element<State> = Element::default();
     canvas_16
         .x(X)
         .y(Y)

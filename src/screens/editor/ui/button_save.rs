@@ -8,7 +8,7 @@ static Y: isize = 19;
 
 pub fn build() -> Button<State> {
     let button_save: Button<State> = Button::default();
-    button_save.conf_text();
+    button_save.conf_unframed();
     button_save
         .x(X)
         .y(Y)

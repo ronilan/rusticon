@@ -26,7 +26,9 @@ pub fn build() -> FigletStr<State> {
     logo.text("Rusticon")
         // Set up gradient decoration
         .draw_override(Some(DrawOverride {
-            auto_render: None,
+            rate: None,
+            max_delay: 0.0,
+            self_draw: false,
             flatten_override: true,
         }));
     logo.renderer.decorate.set(logo_gradient_color_decorate);

@@ -17,21 +17,26 @@ fn render_title(el: &Text<State>, state: &State) {
 
 pub fn build() -> Text<State> {
     let title_bar: Text<State> = Text::default();
-    title_bar.x(0).y(0).showed(false);
-    title_bar.inverse(Some(true)).fused(true);
+    title_bar
+        .x(0)
+        .y(0)
+        .showed(false)
+        .inverse(Some(true))
+        .fused(true);
 
-    title_bar.on_state(|el, state, _event| {
-        let visible = !state.flow.viewport_too_small && state.flow.phase == AppPhase::Main;
-        el.showed(visible);
-        if visible {
-            render_title(el, state);
-        }
-    });
-    title_bar.on_window(|el, state, event| {
-        if event.window == Window::Resize {
-            render_title(el, state);
-        }
-    });
+    title_bar
+        .on_window(|el, state, event| {
+            if event.window == Window::Resize {
+                render_title(el, state);
+            }
+        })
+        .on_state(|el, state, _event| {
+            let visible = !state.flow.viewport_too_small && state.flow.phase == AppPhase::Main;
+            el.showed(visible);
+            if visible {
+                render_title(el, state);
+            }
+        });
 
     title_bar
 }

@@ -102,9 +102,17 @@ fn replace_attr(html: &str, attr: &str, value: &str) -> String {
 }
 
 pub fn build() -> io::Result<()> {
-    let status = Command::new("wasm-pack")
+    let status = match Command::new("wasm-pack")
         .args(["build", "--target", "web", "--release"])
-        .status()?;
+        .status()
+    {
+        Ok(s) => s,
+        Err(e) => {
+            return Err(io::Error::other(format!(
+                "failed to execute `wasm-pack` (is it installed? `cargo install wasm-pack`): {e}"
+            )))
+        }
+    };
     if !status.success() {
         return Err(io::Error::other(
             "wasm-pack build failed",

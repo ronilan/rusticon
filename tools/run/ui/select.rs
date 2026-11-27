@@ -1,5 +1,5 @@
 use incredible::*;
-use incredible_elements::{FrameKind, Select};
+use incredible_elements::Select;
 
 use crate::{
     platform::{is_macos, is_windows},
@@ -8,13 +8,12 @@ use crate::{
 
 pub fn build_select(select_height: usize) -> Select<State> {
     let select = Select::<State>::default();
+    select.conf_rounded();
     select
         .x(1)
         .y(1)
         .width(36)
         .height(select_height)
-        .frame_kind(Some(FrameKind::Rounded))
-        .focused_frame_kind(Some(FrameKind::Rounded))
         .label("Platform")
         .add_item("Terminal", "terminal")
         .add_item("Web", "wasm");

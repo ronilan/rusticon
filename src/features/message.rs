@@ -27,7 +27,7 @@ pub fn draw_message(msg: &str, color_code: u8) {
     let look = Look::from(screen);
 
     // Draw element
-    let el: Element<()> = Element::new();
+    let el: Element<()> = Element::default();
     el.look(look)
         .bold(Some(true))
         .color(Some(Color::Ansi(color_code)));

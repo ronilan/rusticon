@@ -33,7 +33,9 @@ pub fn build() -> Rectangle<State> {
         .width(13) // TODO: bug in Link
         .url("https://www.incredible.rs")
         .draw_override(Some(DrawOverride {
-            auto_render: Some(AutoRenderOptions::default()),
+            rate: Some(125.0),
+            max_delay: 500.0,
+            self_draw: true,
             flatten_override: false,
         }));
 

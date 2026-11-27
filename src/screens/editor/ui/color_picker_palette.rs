@@ -6,7 +6,7 @@ static X: isize = 23;
 static Y: isize = 21;
 
 pub fn build() -> Element<State> {
-    let color_picker_palette: Element<State> = Element::new();
+    let color_picker_palette: Element<State> = Element::default();
     color_picker_palette
         .x(X)
         .y(Y)
