@@ -59,7 +59,7 @@ pub fn build() -> App<State> {
             el.draw();
         }
     })
-    .on_loop(move |el, state, _event| {
+    .on_loop(move |_el, state, _event| {
         let io = platform::get_io();
 
         if state.editor.save_requested {
@@ -86,8 +86,6 @@ pub fn build() -> App<State> {
             state.editor.file_path = pending_path;
         }
 
-        let phase_before = state.flow.phase.clone();
-
         if state.flow.viewport_too_small {
             return;
         }
@@ -95,9 +93,6 @@ pub fn build() -> App<State> {
         if state.flow.exit_flow == ExitFlow::ExitRequested {
             if io.return_to_launch_on_exit() {
                 back_to_launch(state);
-                if state.flow.phase != phase_before {
-                    el.draw();
-                }
             } else {
                 exit(0);
             }
@@ -145,19 +140,11 @@ pub fn build() -> App<State> {
                 }
             }
 
-            if state.flow.phase != phase_before {
-                el.draw();
-            }
             return;
         }
 
         if state.flow.phase != AppPhase::Splash {
-            if state.flow.phase == AppPhase::Message {
-                // messages can be cleared by clicking or after timeout,
-                // but for now we just let them stay or be handled by specific logic.
-                // Minimal change: just return for now.
-            }
-
+            // Message phase: kept until the user clicks to clear it.
             return;
         }
 
@@ -204,8 +191,13 @@ pub fn build() -> App<State> {
                 }
             }
         }
-
-        if state.flow.phase != phase_before {
+    })
+    // Draw after the phase changes. `do_state` runs the children's `on_state`
+    // first (updating each screen's `showed`/centering), then the app's
+    // `on_state` last — so drawing here yields a correct frame. The framework
+    // fires `on_state` automatically once `on_loop` has mutated the state.
+    .on_state(|el, state, event| {
+        if state.flow.phase != event.prev_state.flow.phase {
             el.draw();
         }
     });
