@@ -16,4 +16,4 @@ pub mod label_color_selected;
 pub mod label_end;
 pub mod label_new;
 pub mod screen;
-pub(crate) mod utils;
+pub mod utils;

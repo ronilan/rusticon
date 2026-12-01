@@ -2,14 +2,14 @@ use crate::ui::state::State;
 use incredible::*;
 
 // Palette helpers
-pub(crate) fn ideal_palette_index(curr: usize, palette: &[Option<u8>]) -> usize {
+pub fn ideal_palette_index(curr: usize, palette: &[Option<u8>]) -> usize {
     match palette.iter().position(|c| c.is_none()) {
         Some(idx) => idx, // first empty slot
         None => curr,     // stay in place if full
     }
 }
 
-pub(crate) fn set_palette_in_state(state: &mut State, value: Option<u8>) {
+pub fn set_palette_in_state(state: &mut State, value: Option<u8>) {
     let curr = state.editor.palette_index;
 
     // Update the palette slot at `curr`
@@ -22,7 +22,7 @@ pub(crate) fn set_palette_in_state(state: &mut State, value: Option<u8>) {
 }
 
 /// Canvas helpers
-pub(crate) fn canvas_look_from_data(size: usize, data: &[Option<u8>]) -> Look {
+pub fn canvas_look_from_data(size: usize, data: &[Option<u8>]) -> Look {
     let rows: Vec<Vec<Block>> = (0..size)
         .map(|row| {
             (0..(size * 2))
@@ -53,7 +53,7 @@ pub(crate) fn canvas_look_from_data(size: usize, data: &[Option<u8>]) -> Look {
 }
 
 /// Simple 4-way iterative flood fill
-pub(crate) fn flood_fill(
+pub fn flood_fill(
     data: &mut [Option<u8>],
     size: usize,
     row: usize,
@@ -95,7 +95,7 @@ pub(crate) fn flood_fill(
 /// color, fill mode). Splitting them into a struct would just move the same
 /// fields somewhere else, so the count is left as-is.
 #[allow(clippy::too_many_arguments)]
-pub(crate) fn canvas_data_from_click(
+pub fn canvas_data_from_click(
     el: &Element<State>,
     size: usize,
     data: &mut [Option<u8>],

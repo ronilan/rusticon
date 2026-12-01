@@ -6,7 +6,7 @@ use std::rc::Rc;
 use incredible::*;
 use incredible_elements::Button;
 use rusticon::ui::screens::editor::screen as editor;
-use rusticon::ui::state::State;
+use rusticon::ui::state::{AppPhase, State};
 
 fn screen() -> incredible_elements::Rectangle<State> {
     init_tests();
@@ -72,4 +72,73 @@ fn sixteen_button_switches_to_the_16x16_canvas() {
 
     assert_eq!(state.editor.size, 16);
     assert_eq!(state.editor.canvas16_data.len(), 256);
+}
+
+fn move_hovered() -> EventMouse {
+    EventMouse {
+        loop_count: 0,
+        mouse: Mouse::Move,
+        modifiers: vec![],
+        x: 0,
+        y: 0,
+        timestamp: 0.0,
+        source: PointerSource::Mouse,
+        click_count: 0,
+    }
+}
+
+#[test]
+fn mouse_move_over_hovered_wrapper_clears_picker_mode() {
+    let screen = screen();
+    let mut state = State::default();
+    state.editor.picker_mode = true;
+
+    // Give the screen bounds so the move event lands over it (mouse_over),
+    // and mark it shown so it satisfies mouse attention (build() hides it).
+    let b = &screen.container().effective_bounds;
+    b.x.set(0);
+    b.y.set(0);
+    b.width.set(80);
+    b.height.set(24);
+    screen.status().computed_showed.set(true);
+
+    screen.trigger_on_mouse(&mut state, &move_hovered());
+
+    assert_eq!(state.editor.picker_mode, false);
+}
+
+#[test]
+fn mouse_move_without_hover_keeps_picker_mode() {
+    let screen = screen();
+    let mut state = State::default();
+    state.editor.picker_mode = true;
+
+    // Shown so it passes attention, but no bounds → mouse not over element →
+    // the on_mouse handler is not invoked.
+    screen.status().computed_showed.set(true);
+    screen.trigger_on_mouse(&mut state, &move_hovered());
+
+    assert_eq!(state.editor.picker_mode, true);
+}
+
+#[test]
+fn screen_showed_when_main_phase() {
+    let screen = screen();
+    let mut state = State::default();
+    state.flow.phase = AppPhase::Main;
+
+    screen.trigger_on_state(&mut state, &state_event());
+
+    assert!(screen.status().showed.get());
+}
+
+#[test]
+fn screen_hidden_when_not_main_phase() {
+    let screen = screen();
+    let mut state = State::default();
+    state.flow.phase = AppPhase::Launch;
+
+    screen.trigger_on_state(&mut state, &state_event());
+
+    assert!(!screen.status().showed.get());
 }
