@@ -2,8 +2,49 @@
 // test file with `mod common; use common::*;`. Screen-specific helpers
 // (`button`, `click`) stay in the file that needs them.
 
+use std::sync::Arc;
+
 use incredible::*;
+use incredible_elements_extra::DroppedItem;
+use rusticon::core::io::RusticonIo;
+use rusticon::core::shared::{ImportOutcome, SaveData};
+use rusticon::platform;
 use rusticon::ui::state::State;
+
+/// A no-op IO backend for tests that need `platform::get_io()` to be live.
+/// Records nothing; `starts_at_launch` is configurable to exercise both the
+/// splash and launch boot paths.
+#[derive(Default)]
+pub struct MockIo {
+    pub starts_at_launch: bool,
+}
+
+impl RusticonIo for MockIo {
+    fn initial_file_path(&self) -> String {
+        "favicon.svg".to_string()
+    }
+
+    fn starts_at_launch(&self) -> bool {
+        self.starts_at_launch
+    }
+
+    fn start_import(&self, _path: String) {}
+
+    fn start_import_drop(&self, _item: DroppedItem) {}
+
+    fn take_import_result(&self) -> Option<ImportOutcome> {
+        None
+    }
+
+    fn report_message(&self, _msg: &str, _color_code: u8) {}
+
+    fn perform_save(&self, _save: SaveData) {}
+}
+
+/// Installs a fresh `MockIo` as the process-wide IO backend.
+pub fn init_io(starts_at_launch: bool) {
+    platform::set_io(Arc::new(MockIo { starts_at_launch }));
+}
 
 pub struct MockOutput;
 
