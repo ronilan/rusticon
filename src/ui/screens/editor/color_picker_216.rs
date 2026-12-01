@@ -1,23 +1,24 @@
-use super::utils::*;
+use crate::ui::screens::editor::utils::*;
 use crate::core::model::State;
 use incredible::*;
 use incredible_helpers_styling::*;
 
-static X: isize = 16;
+static X: isize = 3;
 static Y: isize = 2;
 
 pub fn build() -> Element<State> {
-    let color_picker_gray: Element<State> = Element::default();
-    color_picker_gray
+    let color_picker_216: Element<State> = Element::default();
+    color_picker_216
         .x(X)
         .y(Y)
         .pointer(Some(PointerShape::Crosshair))
         .look(Look::from(
-            (0..12)
+            (0..18)
                 .map(|row| {
-                    (0..2)
+                    (0..12)
                         .map(|col| {
-                            let ansi_code: u8 = (row * 2 + col + 232).try_into().unwrap();
+                            // original crumb formula: (row * 12) + (col * 16)
+                            let ansi_code = (row * 12 + col + 16).min(231) as u8;
                             let decor = Decor::new(
                                 Some(false),
                                 Some(false),
@@ -39,10 +40,8 @@ pub fn build() -> Element<State> {
             if event.mouse == Mouse::Move || event.mouse == Mouse::Click {
                 let row = event.y.saturating_sub(el.visual.y.get()) as u8;
                 let col = event.x.saturating_sub(el.visual.x.get()) as u8;
-
-                let ansi_code = row * 2 + col + 232;
+                let ansi_code = row * 12 + col + 16;
                 state.editor.candidate = Some(ansi_code);
-                state.editor.picker_mode = true;
 
                 if event.mouse == Mouse::Move {
                     state.editor.picker_mode = true;
@@ -57,5 +56,5 @@ pub fn build() -> Element<State> {
             el.draw();
         });
 
-    color_picker_gray
+    color_picker_216
 }

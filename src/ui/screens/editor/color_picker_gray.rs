@@ -1,24 +1,23 @@
-use super::utils::*;
+use crate::ui::screens::editor::utils::*;
 use crate::core::model::State;
 use incredible::*;
 use incredible_helpers_styling::*;
 
-static X: isize = 1;
+static X: isize = 16;
 static Y: isize = 2;
 
 pub fn build() -> Element<State> {
-    let color_picker_16: Element<State> = Element::default();
-    color_picker_16
+    let color_picker_gray: Element<State> = Element::default();
+    color_picker_gray
         .x(X)
         .y(Y)
         .pointer(Some(PointerShape::Crosshair))
         .look(Look::from(
-            (0..16)
+            (0..12)
                 .map(|row| {
-                    (0..1)
-                        .map(|_col| {
-                            let ansi_code: u8 =
-                                Colors::rgb_to_ansi8(Platform::ansi_color_default(row));
+                    (0..2)
+                        .map(|col| {
+                            let ansi_code: u8 = (row * 2 + col + 232).try_into().unwrap();
                             let decor = Decor::new(
                                 Some(false),
                                 Some(false),
@@ -39,8 +38,11 @@ pub fn build() -> Element<State> {
         .on_mouse(|el, state, event| {
             if event.mouse == Mouse::Move || event.mouse == Mouse::Click {
                 let row = event.y.saturating_sub(el.visual.y.get()) as u8;
-                let ansi_code: u8 = Colors::rgb_to_ansi8(Platform::ansi_color_default(row));
+                let col = event.x.saturating_sub(el.visual.x.get()) as u8;
+
+                let ansi_code = row * 2 + col + 232;
                 state.editor.candidate = Some(ansi_code);
+                state.editor.picker_mode = true;
 
                 if event.mouse == Mouse::Move {
                     state.editor.picker_mode = true;
@@ -55,5 +57,5 @@ pub fn build() -> Element<State> {
             el.draw();
         });
 
-    color_picker_16
+    color_picker_gray
 }

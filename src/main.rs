@@ -2,7 +2,6 @@ mod core;
 mod features;
 mod platform;
 mod runtime;
-mod screens;
 mod ui;
 
 #[cfg(not(target_arch = "wasm32"))]

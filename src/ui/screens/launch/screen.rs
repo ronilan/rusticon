@@ -26,8 +26,8 @@ pub fn build() -> Rectangle<State> {
     wrapper.elements_to_center();
 
     wrapper.add(crate::ui::made_with::build());
-    wrapper.add(super::ui::launch_hint::build());
-    wrapper.add(super::ui::start_new::build());
+    wrapper.add(crate::ui::screens::launch::launch_hint::build());
+    wrapper.add(crate::ui::screens::launch::start_new::build());
     wrapper.elements_snap_center_x();
 
     wrapper.showed(false);

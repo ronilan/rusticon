@@ -1,24 +1,24 @@
-use super::utils::*;
+use crate::ui::screens::editor::utils::*;
 use crate::core::model::State;
 use incredible::*;
 use incredible_helpers_styling::*;
 
-static X: isize = 3;
+static X: isize = 1;
 static Y: isize = 2;
 
 pub fn build() -> Element<State> {
-    let color_picker_216: Element<State> = Element::default();
-    color_picker_216
+    let color_picker_16: Element<State> = Element::default();
+    color_picker_16
         .x(X)
         .y(Y)
         .pointer(Some(PointerShape::Crosshair))
         .look(Look::from(
-            (0..18)
+            (0..16)
                 .map(|row| {
-                    (0..12)
-                        .map(|col| {
-                            // original crumb formula: (row * 12) + (col * 16)
-                            let ansi_code = (row * 12 + col + 16).min(231) as u8;
+                    (0..1)
+                        .map(|_col| {
+                            let ansi_code: u8 =
+                                Colors::rgb_to_ansi8(Platform::ansi_color_default(row));
                             let decor = Decor::new(
                                 Some(false),
                                 Some(false),
@@ -39,8 +39,7 @@ pub fn build() -> Element<State> {
         .on_mouse(|el, state, event| {
             if event.mouse == Mouse::Move || event.mouse == Mouse::Click {
                 let row = event.y.saturating_sub(el.visual.y.get()) as u8;
-                let col = event.x.saturating_sub(el.visual.x.get()) as u8;
-                let ansi_code = row * 12 + col + 16;
+                let ansi_code: u8 = Colors::rgb_to_ansi8(Platform::ansi_color_default(row));
                 state.editor.candidate = Some(ansi_code);
 
                 if event.mouse == Mouse::Move {
@@ -56,5 +55,5 @@ pub fn build() -> Element<State> {
             el.draw();
         });
 
-    color_picker_216
+    color_picker_16
 }

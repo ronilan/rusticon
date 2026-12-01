@@ -36,7 +36,7 @@ pub fn build() -> Rectangle<State> {
             el.showed(!state.flow.viewport_too_small && state.flow.phase == AppPhase::Message);
         });
 
-    wrapper.add(super::ui::message::build());
+    wrapper.add(crate::ui::screens::message::message::build());
 
     wrapper.showed(false);
 

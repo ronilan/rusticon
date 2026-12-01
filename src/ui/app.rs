@@ -8,8 +8,8 @@ pub use crate::core::{
 };
 
 use crate::platform;
-use crate::screens;
 use crate::ui;
+use crate::ui::screens;
 
 pub fn build() -> App<State> {
     fn back_to_launch(state: &mut State) {

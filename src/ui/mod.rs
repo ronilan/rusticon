@@ -2,6 +2,7 @@ pub mod app;
 pub mod file_drop;
 pub mod logo;
 pub mod made_with;
+pub mod screens;
 pub mod tagline;
 pub mod title_bar;
 pub mod viewport_guard;
