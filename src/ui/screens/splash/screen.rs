@@ -14,15 +14,15 @@ pub fn build() -> Rectangle<State> {
     });
 
     // Splash uses animated logo
-    let logo = crate::ui::logo::build();
+    let logo = crate::ui::shared::logo::build();
     logo.animation(Some(Animation::new(2000.0, 8.0, 10.0)));
     wrapper.add(logo);
 
-    wrapper.add(crate::ui::tagline::build());
+    wrapper.add(crate::ui::shared::tagline::build());
     wrapper.elements_flow_down(0);
     wrapper.elements_to_center();
 
-    wrapper.add(crate::ui::made_with::build());
+    wrapper.add(crate::ui::shared::made_with::build());
     wrapper.elements_snap_center_x();
 
     wrapper.showed(false);

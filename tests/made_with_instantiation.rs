@@ -3,7 +3,7 @@ use common::*;
 
 use incredible::*;
 use incredible_elements::Link;
-use rusticon::ui::made_with;
+use rusticon::ui::shared::made_with;
 use rusticon::ui::state::State;
 
 #[test]

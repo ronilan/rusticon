@@ -2,7 +2,7 @@ mod common;
 use common::*;
 
 use incredible::*;
-use rusticon::ui::logo;
+use rusticon::ui::shared::logo;
 use rusticon::ui::state::{AppPhase, State};
 
 fn loop_event() -> EventLoop {
