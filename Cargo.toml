@@ -29,7 +29,7 @@ icon_source = "web/favicon.svg"
 [workspace]
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [[bin]]
 name = "rusticon"
