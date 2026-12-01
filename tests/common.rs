@@ -14,6 +14,7 @@ use rusticon::ui::state::State;
 /// A no-op IO backend for tests that need `platform::get_io()` to be live.
 /// Records nothing; `starts_at_launch` is configurable to exercise both the
 /// splash and launch boot paths.
+#[allow(dead_code)] // only some test binaries need a live IO backend
 #[derive(Default)]
 pub struct MockIo {
     pub starts_at_launch: bool,
@@ -42,6 +43,7 @@ impl RusticonIo for MockIo {
 }
 
 /// Installs a fresh `MockIo` as the process-wide IO backend.
+#[allow(dead_code)] // only some test binaries need a live IO backend
 pub fn init_io(starts_at_launch: bool) {
     platform::set_io(Arc::new(MockIo { starts_at_launch }));
 }
