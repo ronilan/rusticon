@@ -2,7 +2,7 @@ use incredible::*;
 use incredible_elements::Text;
 use incredible_helpers_styling::StyleSetters;
 
-use crate::core::model::{AppPhase, State};
+use crate::ui::state::{AppPhase, State};
 
 fn render_title(el: &Text<State>, state: &State) {
     let cols = Platform::columns();

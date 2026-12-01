@@ -1,5 +1,5 @@
 use crate::{
-    core::model::{AppPhase, State},
+    ui::state::{AppPhase, State},
     platform,
     ui::{APP_HEIGHT, APP_WIDTH},
 };
@@ -19,7 +19,11 @@ pub fn build() -> Rectangle<State> {
         .on_mouse(|_el, state, event| {
             if event.mouse == Mouse::Click && state.flow.phase == AppPhase::Message {
                 let io = platform::get_io();
-                let initial_phase = io.initial_phase();
+                let initial_phase = if io.starts_at_launch() {
+                    AppPhase::Launch
+                } else {
+                    AppPhase::Splash
+                };
 
                 // Clear the broken path and reset to default
                 state.editor.file_path = "favicon.svg".to_string();

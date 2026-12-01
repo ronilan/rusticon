@@ -1,4 +1,4 @@
-use crate::{core::model::AppPhase, core::model::State};
+use crate::{ui::state::AppPhase, ui::state::State};
 use incredible::*;
 use incredible_elements_text_fonts::FigletStr;
 use incredible_helpers_effects::{GradientDirection, gradient_color_decorate};

@@ -1,4 +1,4 @@
-use crate::core::model::State;
+use crate::ui::state::State;
 use incredible_elements::Bouncer;
 use incredible_helpers_styling::*;
 

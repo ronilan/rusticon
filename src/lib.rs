@@ -4,7 +4,7 @@ pub mod platform;
 pub mod runtime;
 pub mod ui;
 
-pub use core::model::{AppPhase, MIN_SPLASH_MS, State};
+pub use ui::state::{AppPhase, MIN_SPLASH_MS, State};
 
 #[cfg(target_arch = "wasm32")]
 #[wasm_bindgen::prelude::wasm_bindgen]

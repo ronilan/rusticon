@@ -1,4 +1,4 @@
-use crate::core::model::{ExitFlow, State};
+use crate::ui::state::{ExitFlow, State};
 use incredible::*;
 use incredible_elements::Button;
 use incredible_helpers_styling::*;

@@ -3,8 +3,7 @@ use std::{env, thread};
 use crate::{
     core::{
         io::RusticonIo,
-        model::{AppPhase, State},
-        shared::{ImportOutcome, RESULT_HOLDER},
+        shared::{ImportOutcome, RESULT_HOLDER, SaveData},
     },
     features::{export::export_svg, import::import_file, message::draw_message},
 };
@@ -26,10 +25,6 @@ impl RusticonIo for NativeIo {
         env::args()
             .nth(1)
             .unwrap_or_else(|| "favicon.svg".to_string())
-    }
-
-    fn initial_phase(&self) -> AppPhase {
-        AppPhase::Splash
     }
 
     fn start_import(&self, path: String) {
@@ -64,20 +59,14 @@ impl RusticonIo for NativeIo {
         draw_message(msg, color_code);
     }
 
-    fn perform_save(&self, state: &State) {
-        let (data, size) = if state.editor.size == 16 {
-            (state.editor.canvas16_data.clone(), 16)
-        } else {
-            (state.editor.canvas8_data.clone(), 8)
-        };
-
+    fn perform_save(&self, save: SaveData) {
         if let Err(err_msg) = export_svg(
-            &data,
-            &state.editor.palette_colors,
-            size,
-            size,
+            &save.data,
+            &save.palette,
+            save.size,
+            save.size,
             32,
-            &state.editor.file_path,
+            &save.file_path,
         ) {
             self.report_message(&err_msg, 196);
         }

@@ -1,4 +1,4 @@
-use crate::{core::model::State, ui::APP_HEIGHT};
+use crate::{ui::state::State, ui::APP_HEIGHT};
 use incredible::*;
 use incredible_elements::{Label, Link, Rectangle};
 use incredible_helpers_effects::*;

@@ -1,5 +1,5 @@
 use crate::ui::screens::editor::utils::*;
-use crate::core::model::State;
+use crate::ui::state::State;
 use incredible::*;
 use incredible_helpers_styling::*;
 

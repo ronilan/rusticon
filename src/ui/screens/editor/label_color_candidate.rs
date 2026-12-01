@@ -1,4 +1,4 @@
-use crate::core::model::State;
+use crate::ui::state::State;
 use incredible::*;
 use incredible_elements::Text;
 

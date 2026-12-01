@@ -1,13 +1,11 @@
-use crate::core::{
-    model::{AppPhase, State},
-    shared::ImportOutcome,
-};
+use crate::core::shared::{ImportOutcome, SaveData};
 use incredible_elements_extra::DroppedItem;
 
 pub trait RusticonIo {
     fn initial_file_path(&self) -> String;
-    fn initial_phase(&self) -> AppPhase {
-        AppPhase::Splash
+    /// Whether the app boots into the `Launch` phase instead of `Splash`.
+    fn starts_at_launch(&self) -> bool {
+        false
     }
     fn return_to_launch_on_exit(&self) -> bool {
         false
@@ -16,7 +14,7 @@ pub trait RusticonIo {
     fn start_import_drop(&self, item: DroppedItem);
     fn take_import_result(&self) -> Option<ImportOutcome>;
     fn report_message(&self, msg: &str, color_code: u8);
-    fn perform_save(&self, state: &State);
+    fn perform_save(&self, save: SaveData);
     fn take_pending_handle(&self) -> Option<crate::platform::FileHandle> {
         None
     }

@@ -2,14 +2,37 @@ use incredible::*;
 use incredible_elements::App;
 use incredible_helpers_layout::Arrangers;
 
-pub use crate::core::{
-    io::RusticonIo,
-    model::{AppPhase, ExitFlow, MIN_SPLASH_MS, State},
-};
+pub use crate::core::io::RusticonIo;
+pub use crate::ui::state::{AppPhase, ExitFlow, MIN_SPLASH_MS, State};
 
+use crate::core::shared::SaveData;
 use crate::platform;
 use crate::ui;
 use crate::ui::screens;
+
+/// Construct the startup state in the UI layer: read the platform's initial
+/// phase/path, seed the editor, and kick off the first import when needed.
+/// `runtime.rs` only prepares IO and hands off to this function.
+pub fn initial_state() -> State {
+    let io = platform::get_io();
+    let initial_phase = if io.starts_at_launch() {
+        AppPhase::Launch
+    } else {
+        AppPhase::Splash
+    };
+    let file_path = io.initial_file_path();
+
+    let mut state = State::default();
+    state.flow.phase = initial_phase.clone();
+    state.editor.file_path = file_path.clone();
+
+    Globals::set_tick_rate(10.0);
+    if initial_phase != AppPhase::Launch {
+        io.start_import(file_path);
+    }
+
+    state
+}
 
 pub fn build() -> App<State> {
     fn back_to_launch(state: &mut State) {
@@ -41,7 +64,18 @@ pub fn build() -> App<State> {
 
         if state.editor.save_requested {
             state.editor.save_requested = false;
-            io.perform_save(state);
+            let (data, size) = if state.editor.size == 16 {
+                (state.editor.canvas16_data.clone(), 16)
+            } else {
+                (state.editor.canvas8_data.clone(), 8)
+            };
+            io.perform_save(SaveData::new(
+                data,
+                state.editor.palette_colors.clone(),
+                size,
+                state.editor.file_path.clone(),
+                state.editor.file_handle.clone(),
+            ));
         }
 
         if let Some(handle) = io.take_pending_handle() {

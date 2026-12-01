@@ -1,11 +1,9 @@
 use std::sync::{Arc, LazyLock, Mutex};
 
 use crate::{
-    State,
     core::{
         io::RusticonIo,
-        model::AppPhase,
-        shared::{ImportOutcome, RESULT_HOLDER},
+        shared::{ImportOutcome, RESULT_HOLDER, SaveData},
     },
     features::{export::build_svg, import::import_bytes, message::draw_message},
 };
@@ -125,8 +123,8 @@ impl RusticonIo for WasmIo {
         "favicon.svg".to_string()
     }
 
-    fn initial_phase(&self) -> AppPhase {
-        AppPhase::Launch
+    fn starts_at_launch(&self) -> bool {
+        true
     }
 
     fn return_to_launch_on_exit(&self) -> bool {
@@ -185,18 +183,12 @@ impl RusticonIo for WasmIo {
         draw_message(msg, color_code);
     }
 
-    fn perform_save(&self, state: &State) {
-        let (data, size) = if state.editor.size == 16 {
-            (state.editor.canvas16_data.clone(), 16)
-        } else {
-            (state.editor.canvas8_data.clone(), 8)
-        };
-
-        let svg = build_svg(&data, &state.editor.palette_colors, size, size, 32);
+    fn perform_save(&self, save: SaveData) {
+        let svg = build_svg(&save.data, &save.palette, save.size, save.size, 32);
 
         let io = self.clone();
-        let handle = state.editor.file_handle.clone();
-        let suggested_name = state.editor.file_path.clone();
+        let handle = save.handle.clone();
+        let suggested_name = save.file_path.clone();
 
         spawn_local(async move {
             // Firefox / Safari: no showSaveFilePicker → download fallback

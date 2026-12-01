@@ -1,5 +1,5 @@
 use crate::{
-    core::model::{AppPhase, State},
+    ui::state::{AppPhase, State},
     ui::{APP_HEIGHT, APP_WIDTH},
 };
 use incredible::*;

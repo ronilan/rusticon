@@ -1,4 +1,4 @@
-use crate::core::model::{AppPhase, State};
+use crate::ui::state::{AppPhase, State};
 use crate::platform;
 use incredible::*;
 use incredible_elements::App;
