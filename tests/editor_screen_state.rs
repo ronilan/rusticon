@@ -52,29 +52,7 @@ fn click(screen: &incredible_elements::Rectangle<State>, state: &mut State, labe
     button.trigger_on_mouse(state, &pointer(Mouse::Up));
 }
 
-#[test]
-fn eight_button_switches_to_the_8x8_canvas() {
-    let screen = screen();
-    let mut state = State::default();
-
-    click(&screen, &mut state, "8x8");
-
-    assert_eq!(state.editor.size, 8);
-    assert_eq!(state.editor.canvas8_data.len(), 64);
-}
-
-#[test]
-fn sixteen_button_switches_to_the_16x16_canvas() {
-    let screen = screen();
-    let mut state = State::default();
-
-    click(&screen, &mut state, "16x16");
-
-    assert_eq!(state.editor.size, 16);
-    assert_eq!(state.editor.canvas16_data.len(), 256);
-}
-
-fn move_hovered() -> EventMouse {
+fn move_event() -> EventMouse {
     EventMouse {
         loop_count: 0,
         mouse: Mouse::Move,
@@ -87,24 +65,38 @@ fn move_hovered() -> EventMouse {
     }
 }
 
+// The framework tracks "a hovered element was found this loop" in a
+// process-global flag that is never reset in unit tests. The move-over case
+// depends on that flag being false, so it must run before any click in this
+// binary. Keep all mouse interactions that set the flag in this one test, with
+// the move-over assertion first, to stay deterministic under parallel runs.
 #[test]
-fn mouse_move_over_hovered_wrapper_clears_picker_mode() {
+fn editor_mouse_handlers() {
     let screen = screen();
-    let mut state = State::default();
-    state.editor.picker_mode = true;
 
-    // Give the screen bounds so the move event lands over it (mouse_over),
-    // and mark it shown so it satisfies mouse attention (build() hides it).
+    // 1. A move over the (hovered) wrapper clears picker mode.
+    let mut move_state = State::default();
+    move_state.editor.picker_mode = true;
     let b = &screen.container().effective_bounds;
     b.x.set(0);
     b.y.set(0);
     b.width.set(80);
     b.height.set(24);
     screen.status().computed_showed.set(true);
+    screen.trigger_on_mouse(&mut move_state, &move_event());
+    assert_eq!(move_state.editor.picker_mode, false);
 
-    screen.trigger_on_mouse(&mut state, &move_hovered());
+    // 2. The 8x8 button switches to the 8x8 canvas.
+    let mut state = State::default();
+    click(&screen, &mut state, "8x8");
+    assert_eq!(state.editor.size, 8);
+    assert_eq!(state.editor.canvas8_data.len(), 64);
 
-    assert_eq!(state.editor.picker_mode, false);
+    // 3. The 16x16 button switches to the 16x16 canvas.
+    let mut state = State::default();
+    click(&screen, &mut state, "16x16");
+    assert_eq!(state.editor.size, 16);
+    assert_eq!(state.editor.canvas16_data.len(), 256);
 }
 
 #[test]
@@ -116,7 +108,7 @@ fn mouse_move_without_hover_keeps_picker_mode() {
     // Shown so it passes attention, but no bounds → mouse not over element →
     // the on_mouse handler is not invoked.
     screen.status().computed_showed.set(true);
-    screen.trigger_on_mouse(&mut state, &move_hovered());
+    screen.trigger_on_mouse(&mut state, &move_event());
 
     assert_eq!(state.editor.picker_mode, true);
 }
