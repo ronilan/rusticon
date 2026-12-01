@@ -2,7 +2,7 @@
 // test file with `mod common; use common::*;`. Screen-specific helpers
 // (`button`, `click`) stay in the file that needs them.
 
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 use incredible::*;
 use incredible_elements_extra::DroppedItem;
@@ -11,13 +11,16 @@ use rusticon::core::shared::{ImportOutcome, SaveData};
 use rusticon::platform;
 use rusticon::ui::state::State;
 
-/// A no-op IO backend for tests that need `platform::get_io()` to be live.
-/// Records nothing; `starts_at_launch` is configurable to exercise both the
-/// splash and launch boot paths.
+/// A configurable in-memory IO backend for tests that need
+/// `platform::get_io()` to be live. `import_result` is consumed (taken) by the
+/// app loop; `pending_path` is delivered once and then cleared.
 #[allow(dead_code)] // only some test binaries need a live IO backend
 #[derive(Default)]
 pub struct MockIo {
     pub starts_at_launch: bool,
+    pub return_to_launch_on_exit: bool,
+    pub import_result: Mutex<Option<ImportOutcome>>,
+    pub pending_path: Mutex<Option<String>>,
 }
 
 impl RusticonIo for MockIo {
@@ -29,12 +32,20 @@ impl RusticonIo for MockIo {
         self.starts_at_launch
     }
 
+    fn return_to_launch_on_exit(&self) -> bool {
+        self.return_to_launch_on_exit
+    }
+
     fn start_import(&self, _path: String) {}
 
     fn start_import_drop(&self, _item: DroppedItem) {}
 
     fn take_import_result(&self) -> Option<ImportOutcome> {
-        None
+        self.import_result.lock().unwrap().take()
+    }
+
+    fn take_pending_file_path(&self) -> Option<String> {
+        self.pending_path.lock().unwrap().take()
     }
 
     fn report_message(&self, _msg: &str, _color_code: u8) {}
@@ -45,7 +56,10 @@ impl RusticonIo for MockIo {
 /// Installs a fresh `MockIo` as the process-wide IO backend.
 #[allow(dead_code)] // only some test binaries need a live IO backend
 pub fn init_io(starts_at_launch: bool) {
-    platform::set_io(Arc::new(MockIo { starts_at_launch }));
+    platform::set_io(Arc::new(MockIo {
+        starts_at_launch,
+        ..Default::default()
+    }));
 }
 
 pub struct MockOutput;
