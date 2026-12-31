@@ -17,6 +17,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: write
 
 # Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
 # However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
@@ -102,6 +103,24 @@ jobs:
         env:
           CARGO_NET_GIT_FETCH_WITH_CLI: "true"
         run: ./package wasm
+
+      # Deletes any leftover "github-pages" artifacts from earlier attempts
+      # within this same workflow run so deploy-pages finds exactly one artifact.
+      # Without this, re-runs accumulate duplicate artifacts and deploy-pages fails
+      # with "Multiple artifacts named 'github-pages' were unexpectedly found".
+      - name: Delete existing github-pages artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate \
+            "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+            --jq '.artifacts[] | select(.name=="github-pages") | .id' \
+          | while read -r id; do
+              if [ -n "$id" ]; then
+                gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${id}"
+              fi
+            done
 
       # Packages the contents of the 'docs' folder (the build output directory
       # for this project) into an artifact that GitHub Pages can serve.
