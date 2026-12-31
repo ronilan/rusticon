@@ -4,7 +4,7 @@ use incredible_elements::Button;
 use crate::state::State;
 
 pub fn build_button_package() -> Button<State> {
-    let button: Button<State> = Button::new();
+    let button: Button<State> = Button::default();
     button
         .text(" Package ")
         .x(68)

@@ -4,7 +4,7 @@ use incredible_elements::Button;
 use crate::state::State;
 
 pub fn build_button_quit() -> Button<State> {
-    let button_quit: Button<State> = Button::new();
+    let button_quit: Button<State> = Button::default();
     button_quit
         .text(" Quit ")
         .x(68)

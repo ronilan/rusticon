@@ -38,7 +38,7 @@ pub fn build_app() -> App<State> {
     frame
         .on_key(|el, state, event| {
             if event.key == Key::Enter {
-                if let Some(select) = el.elements.cot::<Select<State>>().first() {
+                if let Some(select) = el.elements.fot::<Select<State>>() {
                     let idx = select.get_selected().or_else(|| select.get_focused_index());
                     if let Some(idx) = idx {
                         if let Some(val) = select.item_value(idx) {
@@ -51,7 +51,7 @@ pub fn build_app() -> App<State> {
         })
         .on_mouse(|el, state, event| {
             if event.mouse == Mouse::Click {
-                if let Some(select) = el.elements.cot::<Select<State>>().first() {
+                if let Some(select) = el.elements.fot::<Select<State>>() {
                     let idx = select.get_selected().or_else(|| select.get_focused_index());
                     if let Some(idx) = idx {
                         if let Some(val) = select.item_value(idx) {

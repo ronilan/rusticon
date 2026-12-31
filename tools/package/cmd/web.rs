@@ -110,13 +110,11 @@ pub fn build() -> io::Result<()> {
         Err(e) => {
             return Err(io::Error::other(format!(
                 "failed to execute `wasm-pack` (is it installed? `cargo install wasm-pack`): {e}"
-            )))
+            )));
         }
     };
     if !status.success() {
-        return Err(io::Error::other(
-            "wasm-pack build failed",
-        ));
+        return Err(io::Error::other("wasm-pack build failed"));
     }
 
     if docs_dir().exists() {

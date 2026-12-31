@@ -1,7 +1,6 @@
 use std::process::Command;
 
 /// Discover `owner/repo` from the local git remote. No flags, no config.
-#[allow(dead_code)]
 pub fn discover_repo() -> Option<String> {
     parse_github_repo(&git_origin_url()?)
 }

@@ -4,7 +4,7 @@ use incredible_elements::{ScrollArea, Select, Selectable, SelectableItem};
 use crate::state::{PackageTarget, State};
 
 pub fn build_select_options() -> Select<State> {
-    let select = Select::<State>::new();
+    let select = Select::<State>::default();
     select.conf_checkbox();
     select.multi(true);
 
@@ -48,8 +48,8 @@ pub fn build_select_options() -> Select<State> {
             // No target selected: all items shown (text visible), all disabled.
             el.disabled(state.selected_target.is_none());
 
-            if let Some(fs) = el.elements.cot::<ScrollArea<State>>().first() {
-                if let Some(group) = fs.elements.cot::<Selectable<State>>().first() {
+            if let Some(fs) = el.elements.fot::<ScrollArea<State>>() {
+                if let Some(group) = fs.elements.fot::<Selectable<State>>() {
                     let items = group.elements.cot::<SelectableItem<State>>();
                     if items.len() >= 4 {
                         let target = state.selected_target.as_ref();

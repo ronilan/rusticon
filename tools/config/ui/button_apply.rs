@@ -4,7 +4,7 @@ use incredible_elements::Button;
 use crate::state::State;
 
 pub fn build_button_apply() -> Button<State> {
-    let button_apply: Button<State> = Button::new();
+    let button_apply: Button<State> = Button::default();
     button_apply
         .text(" Apply ")
         .x(68)

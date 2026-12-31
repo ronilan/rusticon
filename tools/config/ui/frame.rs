@@ -1,5 +1,5 @@
 use incredible::*;
-use incredible_elements::{ScrollArea};
+use incredible_elements::ScrollArea;
 
 use crate::state::State;
 
