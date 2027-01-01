@@ -149,13 +149,13 @@ pub fn build() -> App<State> {
         }
 
         if state.flow.splash_started_ms.is_none() {
-            state.flow.splash_started_ms = Some(Globals::now());
+            state.flow.splash_started_ms = Some(Platform::now());
         }
 
         let splash_elapsed = state
             .flow
             .splash_started_ms
-            .map(|start| Globals::now() - start)
+            .map(|start| Platform::now() - start)
             .unwrap_or(0.0);
 
         if splash_elapsed < MIN_SPLASH_MS {

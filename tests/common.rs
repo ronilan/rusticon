@@ -86,7 +86,7 @@ pub fn now() -> f64 {
 
 /// Pins the platform output and clock so rendering is deterministic.
 pub fn init_tests() {
-    Globals::set_now(now);
+    Platform::set_now(now);
     Platform::set_output_provider(MockOutput);
 }
 

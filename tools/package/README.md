@@ -54,7 +54,7 @@ Omit target parameters to open the interactive selection menu:
 
 The `wasm` target needs **wasm-pack** installed (see [development prerequisites](../../markdowns/DEVELOPMENT_PREREQUISITES.md)) and is otherwise pure Rust:
 
-1. Runs `wasm-pack build --target web --release` (all Rust code is compiled to WASM).
+1. Runs `wasm-pack build --target web --release --no-pack` (all Rust code is compiled to WASM).
 2. Assembles `docs/`: copies static assets from `web/`, the browser glue from `src/main.js`, and the compiled `pkg/` output, injecting metadata (`title`, description, keywords, version, mobile min-width/height, CNAME) from `Cargo.toml` into `docs/index.html`.
 
 With `--preview` the tool then serves `docs/` over HTTP at http://localhost:4627. No bundler is involved — `docs/` is deployable as-is (GitHub Pages, any static host).

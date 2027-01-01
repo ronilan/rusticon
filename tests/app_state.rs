@@ -145,7 +145,7 @@ fn loop_in_splash_waits_for_min_duration() {
     let app = app::build();
     let mut state = State::default();
     state.flow.phase = AppPhase::Splash;
-    state.flow.splash_started_ms = Some(Globals::now()); // elapsed 0 < MIN
+    state.flow.splash_started_ms = Some(Platform::now()); // elapsed 0 < MIN
 
     app.trigger_on_loop(&mut state, &loop_event());
 

@@ -103,7 +103,7 @@ fn replace_attr(html: &str, attr: &str, value: &str) -> String {
 
 pub fn build() -> io::Result<()> {
     let status = match Command::new("wasm-pack")
-        .args(["build", "--target", "web", "--release"])
+        .args(["build", "--target", "web", "--release", "--no-pack"])
         .status()
     {
         Ok(s) => s,
@@ -116,6 +116,8 @@ pub fn build() -> io::Result<()> {
     if !status.success() {
         return Err(io::Error::other("wasm-pack build failed"));
     }
+    let _ = fs::remove_file("pkg/README.md");
+    let _ = fs::remove_file("pkg/LICENSE");
 
     if docs_dir().exists() {
         fs::remove_dir_all(docs_dir())?;
